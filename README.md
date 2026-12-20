@@ -23,20 +23,22 @@
 |ひらがな/カタカナと結合文字  ゙ (濁点, U+3099) または  ゚ (半濁点, U+309A) の組み合わせ|合成済み文字|
 |連続するスペース|スペース1つ|
 
+## インストール
+
+[Releases](https://github.com/saasan/normalize-filename/releases)
+から最新の実行ファイルをダウンロードするか、次のコマンドを実行する。
+
+```sh
+go install github.com/saasan/normalize-filename@latest
+```
+
 ## 実行
 
 ```sh
-go run . 対象ファイル/フォルダ
+normalize-filename 対象ファイル/フォルダ
 ```
 
 `-` で始まるファイルはオプションとして扱われるため、`./-x.txt` のように指定すること。
-
-ヘルプとバージョンは次のように表示する。
-
-```sh
-go run . --help
-go run . --version
-```
 
 ## テスト
 
