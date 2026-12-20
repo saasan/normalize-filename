@@ -25,6 +25,14 @@ func TestNormalizeFilenameComposesCombiningMarks(t *testing.T) {
 	}
 }
 
+func TestNormalizeFilenameCollapsesConsecutiveSpaces(t *testing.T) {
+	in := "a  b　 c　　d   e.txt"
+	want := "a b c d e.txt"
+	if got := normalizeFilename(in); got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 func runForTest(args ...string) (code int, stdout, stderr string) {
 	var out, errOut bytes.Buffer
 	code = run(args, &out, &errOut)

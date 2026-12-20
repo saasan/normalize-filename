@@ -33,12 +33,15 @@ var symbols = strings.NewReplacer(
 	"〜", "～",
 )
 
+var consecutiveSpaces = regexp.MustCompile(` {2,}`)
+
 func normalizeFilename(name string) string {
 	normalized := fullWidth.ReplaceAllStringFunc(name, func(s string) string {
 		return string([]rune(s)[0] - fullWidthOffset)
 	})
 	normalized = combiningMark.ReplaceAllStringFunc(normalized, norm.NFC.String)
-	return symbols.Replace(normalized)
+	normalized = symbols.Replace(normalized)
+	return consecutiveSpaces.ReplaceAllString(normalized, " ")
 }
 
 // Windows では OneDrive のファイルや圧縮されたファイルが ModeIrregular になるため、
