@@ -1,5 +1,5 @@
-github.com/saasan/go-term v0.0.0-20220813181131-2f20e98490b8 h1:I7Ers11AvnafulYkZDuZssv4hrZtSSiymQLZQHK6nKs=
-github.com/saasan/go-term v0.0.0-20220813181131-2f20e98490b8/go.mod h1:CU6vqGBwIHKTeqp9lamB15FrlEKFBqcFzu9srtBv/es=
+github.com/saasan/go-term v0.1.0 h1:Z79zz6eTVjirYB65UzrUSV/LkHhCaeSbP2O/JAQtnqk=
+github.com/saasan/go-term v0.1.0/go.mod h1:hvdn/r6LKEKJKsAXAm3zuYC6ZFK9gG2dNZSzjKMo3kI=
 golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
 golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
 golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
