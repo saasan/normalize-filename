@@ -25,22 +25,30 @@
 
 ## 実行
 
-    go run . 対象ファイル/フォルダ
+```sh
+go run . 対象ファイル/フォルダ
+```
 
 `-` で始まるファイルはオプションとして扱われるため、`./-x.txt` のように指定すること。
 
 ヘルプとバージョンは次のように表示する。
 
-    go run . --help
-    go run . --version
+```sh
+go run . --help
+go run . --version
+```
 
 ## テスト
 
-    go test ./...
+```sh
+go test ./...
+```
 
 ## コンパイル (Windows 用)
 
-    GOOS=windows GOARCH=amd64 go build -o bin/normalize-filename.exe
+```sh
+GOOS=windows GOARCH=amd64 go build -o bin/normalize-filename.exe
+```
 
 Visual Studio Code ではデフォルトのビルドタスク
 (`Ctrl + Shift + B`) でもコンパイルできる。
