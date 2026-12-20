@@ -5,7 +5,7 @@
 以前作成した
 [ファイル名の全角英数を半角に変換.wsf](https://github.com/saasan/WSH/blob/master/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%90%8D%E3%81%AE%E5%85%A8%E8%A7%92%E8%8B%B1%E6%95%B0%E3%82%92%E5%8D%8A%E8%A7%92%E3%81%AB%E5%A4%89%E6%8F%9B.wsf)
 の
-[Deno](https://deno.land/)
+[Go](https://go.dev/)
 版。
 
 ## 変換対象文字
@@ -24,12 +24,16 @@
 
 ## 実行
 
-    deno run --allow-read --allow-write main.ts 対象ファイル/フォルダ
+    go run . 対象ファイル/フォルダ
+
+## テスト
+
+    go test ./...
 
 ## コンパイル (Windows 用)
 
-    deno compile --allow-read --allow-write --target x86_64-pc-windows-msvc main.ts
+    GOOS=windows GOARCH=amd64 go build -o bin/normalize-filename.exe
 
-Visual Studio Code ならデフォルトのビルドタスク
-(`Ctrl + Shift + B`) でコンパイル可能。
-この場合 build ディレクトリに出力される。
+Visual Studio Code ではデフォルトのビルドタスク
+(`Ctrl + Shift + B`) でもコンパイルできる。
+この場合 bin ディレクトリに出力される。

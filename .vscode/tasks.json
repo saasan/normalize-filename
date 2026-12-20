@@ -1,55 +1,26 @@
 {
-	"version": "2.0.0",
-	"tasks": [
+    "version": "2.0.0",
+    "tasks": [
         {
-            "type": "deno",
-            "command": "compile",
-            "args": [
-                "--allow-read",
-                "--allow-write",
-                "--output",
-                "build/normalize-filename",
-                "--target",
-                "x86_64-pc-windows-msvc",
-                "main.ts"
-            ],
-            "problemMatcher": [
-                "$deno"
-            ],
+            "label": "go build (Windows)",
+            "type": "shell",
+            "command": "GOOS=windows GOARCH=amd64 go build -o bin/${workspaceFolderBasename}.exe",
             "group": {
                 "kind": "build",
                 "isDefault": true
-            },
-            "label": "deno: compile (Windows)"
+            }
         },
         {
-            "type": "deno",
-            "command": "compile",
-            "args": [
-                "--allow-read",
-                "--allow-write",
-                "--output",
-                "build/normalize-filename",
-                "main.ts"
-            ],
-            "problemMatcher": [
-                "$deno"
-            ],
-            "group": "build",
-            "label": "deno: compile (Linux)"
+            "label": "go build",
+            "type": "shell",
+            "command": "go build -o bin/${workspaceFolderBasename}",
+            "group": "build"
         },
         {
-            "type": "deno",
-            "command": "test",
-            "args": [
-                "--allow-read",
-                "--allow-write"
-            ],
-            "problemMatcher": [
-                "$deno-test"
-            ],
-            "group": "test",
-            "label": "deno: test"
+            "label": "go test",
+            "type": "shell",
+            "command": "go test ./...",
+            "group": "test"
         }
     ]
 }
