@@ -1,6 +1,6 @@
 module github.com/saasan/normalize-filename
 
-go 1.27.5
+go 1.26.0
 
 require (
 	github.com/saasan/go-term v0.0.0-20220813181131-2f20e98490b8
