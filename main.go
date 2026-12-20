@@ -130,7 +130,11 @@ func run(args []string, stdout, stderr io.Writer) int {
 }
 
 func main() {
-	if code := run(os.Args[1:], os.Stdout, os.Stderr); code != 0 {
+	paths, code, exit := parseArgs(os.Args[1:], os.Stdout, os.Stderr)
+	if exit {
+		os.Exit(code)
+	}
+	if code := run(paths, os.Stdout, os.Stderr); code != 0 {
 		os.Exit(code)
 	}
 
