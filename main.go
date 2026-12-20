@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -40,6 +41,12 @@ func normalizeFilename(name string) string {
 	return symbols.Replace(normalized)
 }
 
+// Windows では OneDrive のファイルや圧縮されたファイルが ModeIrregular になるため、
+// IsRegular() で判定するとこれらが黙って飛ばされる。ModeIrregular もファイルとして扱う。
+func isFile(mode fs.FileMode) bool {
+	return mode&(fs.ModeType&^fs.ModeIrregular) == 0
+}
+
 func renameEntry(path string, stdout io.Writer) error {
 	name := filepath.Base(path)
 	newName := normalizeFilename(name)
@@ -49,7 +56,7 @@ func renameEntry(path string, stdout io.Writer) error {
 
 	fmt.Fprintf(stdout, "%s\n-> %s\n", path, newName)
 	newPath := filepath.Join(filepath.Dir(path), newName)
-	// os.Rename は Linux では変更先を黙って上書きするため、変更先が既にあれば変更しない
+	// os.Rename は変更先のファイルを黙って上書きするため、変更先が既にあれば変更しない
 	if _, err := os.Lstat(newPath); err == nil {
 		return fmt.Errorf("ファイル名の変更に失敗しました。: %s は既に存在します", newPath)
 	} else if !errors.Is(err, os.ErrNotExist) {
@@ -74,7 +81,7 @@ func reverseWalk(root string, fn func(path string), stderr io.Writer) {
 		switch {
 		case entry.IsDir():
 			reverseWalk(path, fn, stderr)
-		case entry.Type().IsRegular():
+		case isFile(entry.Type()):
 			fn(path)
 		}
 	}
@@ -109,7 +116,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		case info.IsDir():
 			fmt.Fprintf(stdout, "処理対象フォルダ: %s\n", absolutePath)
 			reverseWalk(absolutePath, rename, stderr)
-		case info.Mode().IsRegular():
+		case isFile(info.Mode()):
 			fmt.Fprintf(stdout, "処理対象ファイル: %s\n", absolutePath)
 			rename(absolutePath)
 		}

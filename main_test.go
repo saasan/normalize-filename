@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -143,5 +144,26 @@ func TestRunWithoutArgs(t *testing.T) {
 	}
 	if strings.Contains(stdout, "完了") {
 		t.Errorf("stdout = %q", stdout)
+	}
+}
+
+func TestIsFileTreatsIrregularFilesAsFiles(t *testing.T) {
+	cases := []struct {
+		mode fs.FileMode
+		want bool
+	}{
+		{0, true},
+		{fs.ModeIrregular, true},
+		{fs.ModeDir, false},
+		{fs.ModeDir | fs.ModeIrregular, false},
+		{fs.ModeSymlink, false},
+		{fs.ModeNamedPipe, false},
+		{fs.ModeSocket, false},
+		{fs.ModeDevice | fs.ModeCharDevice, false},
+	}
+	for _, c := range cases {
+		if got := isFile(c.mode); got != c.want {
+			t.Errorf("isFile(%v) = %v, want %v", c.mode, got, c.want)
+		}
 	}
 }
